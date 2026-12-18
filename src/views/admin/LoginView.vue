@@ -40,11 +40,11 @@ async function handleSubmit() {
             </div>
 
             <div class="space-y-4">
-                <BaseInput v-model="form.nombreUsuario" label="Usuario" type="text" required />
-                <BaseInput v-model="form.password" label="Contraseña" type="password" required />
+                <BaseInput v-model="form.nombreUsuario" label="Usuario" type="text" name="username" autocomplete="username" required />
+                <BaseInput v-model="form.password" label="Contraseña" type="password" name="password" autocomplete="current-password" required />
             </div>
 
-            <p v-if="errorMessage" class="mt-4 text-sm text-red-500">{{ errorMessage }}</p>
+            <p v-if="errorMessage" class="mt-4 text-sm text-red-500" role="alert">{{ errorMessage }}</p>
 
             <BaseButton type="submit" variant="primary" size="lg" block class="mt-6">Iniciar sesión</BaseButton>
         </form>

@@ -8,7 +8,7 @@ import Footer from '@/components/Footer.vue'
 <template>
   <div class="min-h-screen flex flex-col">
     <Header />
-    <main class="flex-1 pt-36 md:pt-40 lg:pt-44">
+    <main id="main-content" class="flex-1 pt-36 md:pt-40 lg:pt-44">
       <RouterView />
     </main>
     <Footer />

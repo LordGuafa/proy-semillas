@@ -116,8 +116,8 @@ function createFieldId(): string {
 }
 
 function normalizeCampos(campos: Campo[]): Campo[] {
-  return [...campos]
-    .sort((a, b) => a.order - b.order)
+  return campos
+    .toSorted((a, b) => a.order - b.order)
     .map((campo, index) => ({ ...campo, order: index + 1 }));
 }
 
@@ -262,7 +262,7 @@ export const useFormularioStore = defineStore("formulario", {
   }),
   getters: {
     camposActivos: (state) => {
-      return [...(state.formularios[state.tipoActivo] ?? [])].sort(
+      return (state.formularios[state.tipoActivo] ?? []).toSorted(
         (a, b) => a.order - b.order,
       );
     },

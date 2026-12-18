@@ -1,20 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from "@/stores/authStore";
-import AdminLayout from "@/layouts/AdminLayout.vue";
-import LoginView from "@/views/admin/LoginView.vue";
-import RegisterView from "@/views/admin/RegisterView.vue";
-import StudentsView from "@/views/EstudiantesView.vue";
-import FormularioView from "@/views/admin/FormularioView.vue";
-import AspirantesView from "@/views/admin/AspirantesView.vue";
-import EntrevistasView from "@/views/admin/EntrevistasView.vue";
-import MatriculasView from "@/views/MatriculasView.vue";
-import ExalumnosView from "@/views/admin/ExalumnosView.vue";
-import AdmissionsView from "@/views/admmissions/AdmissionsView.vue";
-import EnrollmentView from "@/views/admmissions/EnrollmentView.vue";
-import WorkshopView from '@/views/landing/WorkshopView.vue';
-import HomeView from '../views/landing/HomeView.vue';
-import TheFarmView from '@/views/landing/TheFarm.View.vue';
-import AboutUsView from '@/views/landing/AboutUsView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -25,59 +10,59 @@ const router = createRouter({
     {
       path: "/login",
       name: "login",
-      component: LoginView,
+      component: () => import("@/views/admin/LoginView.vue"),
     },
     {
       path: "/home",
       name: "home",
-      component: HomeView,
+      component: () => import("@/views/landing/HomeView.vue"),
     },
     {
       path: "/admin",
-      component: AdminLayout,
+      component: () => import("@/layouts/AdminLayout.vue"),
       meta: { requiresAuth: true },
       children: [
         { path: "", redirect: "/admin/estudiantes" },
         {
           path: "formulario",
           name: "formulario",
-          component: FormularioView,
+          component: () => import("@/views/admin/FormularioView.vue"),
           meta: { title: "Formulario" },
         },
         {
           path: "aspirantes",
           name: "aspirantes",
-          component: AspirantesView,
+          component: () => import("@/views/admin/AspirantesView.vue"),
           meta: { title: "Aspirantes" },
         },
         {
           path: "entrevistas",
           name: "entrevistas",
-          component: EntrevistasView,
+          component: () => import("@/views/admin/EntrevistasView.vue"),
           meta: { title: "Entrevistas" },
         },
         {
           path: "estudiantes",
           name: "estudiantes",
-          component: StudentsView,
+          component: () => import("@/views/EstudiantesView.vue"),
           meta: { title: "Estudiantes" },
         },
         {
           path: "matriculas",
           name: "matriculas",
-          component: MatriculasView,
+          component: () => import("@/views/MatriculasView.vue"),
           meta: { title: "Matrículas" },
         },
         {
           path: "exalumnos",
           name: "exalumnos",
-          component: ExalumnosView,
+          component: () => import("@/views/admin/ExalumnosView.vue"),
           meta: { title: "Exalumnos" },
         },
         {
           path: "crear-cuenta",
           name: "register",
-          component: RegisterView,
+          component: () => import("@/views/admin/RegisterView.vue"),
           meta: { title: "Crear cuenta" },
         },
       ],
@@ -86,31 +71,31 @@ const router = createRouter({
     {
       path: "/admisiones",
       name: "admissions",
-      component: AdmissionsView,
+      component: () => import("@/views/admmissions/AdmissionsView.vue"),
       meta: { requiresAuth: false, title: "Admissions" },
     },
     {
       path: "/inscripciones-matricula",
       name: "enrollment",
-      component: EnrollmentView,
+      component: () => import("@/views/admmissions/EnrollmentView.vue"),
       meta: { requiresAuth: false, title: "Enrollment" },
     },
     {
       path: "/talleres",
       name: "workshop",
-      component: WorkshopView,
+      component: () => import("@/views/landing/WorkshopView.vue"),
       meta: { requiresAuth: false, title: "Workshops" },
     },
     {
       path: "/la-granja",
       name: "the-farm",
-      component: TheFarmView,
+      component: () => import("@/views/landing/TheFarm.View.vue"),
       meta: { requiresAuth: false, title: "Farm" },
     },
     {
       path: "/sobre-nosotros",
       name: "about-us",
-      component: AboutUsView,
+      component: () => import("@/views/landing/AboutUsView.vue"),
       meta: { requiresAuth: false, title: "AboutUs" },
     }
   ],
@@ -126,6 +111,11 @@ const router = createRouter({
     return { top: 0 }
   },
 });
+
+router.afterEach((to) => {
+  const title = to.meta.title
+  document.title = typeof title === 'string' ? `${title} | Semillas Escuela Taller` : 'Semillas Escuela Taller'
+})
 
 router.beforeEach((to) => {
   const authStore = useAuthStore();

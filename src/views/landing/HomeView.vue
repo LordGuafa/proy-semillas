@@ -102,26 +102,26 @@ const scrollToFarm = async () => {
 </script>
 
 <template>
-  <main class="min-h-screen bg-base">
+    <section class="min-h-screen bg-base">
     <div class="w-full overflow-hidden">
       <Swiper :slides-per-view="'auto'" :space-between="0" :loop="true"
         :autoplay="{ delay: 0, disableOnInteraction: false }" :speed="6000" :free-mode="true"
         :free-mode-momentum="false" :allow-touch-move="false" class="marquee-swiper">
         <SwiperSlide class="marquee-slide">
-          <img :src="img1" alt="slide 1" class="marquee-img" />
+          <img :src="img1" alt="Niñas y niños participando en actividades de la escuela" width="740" height="416" fetchpriority="high" class="marquee-img" />
         </SwiperSlide>
         <SwiperSlide class="marquee-slide">
-          <img :src="img2" alt="slide 2" class="marquee-img" />
+          <img :src="img2" alt="Niñas y niños aprendiendo en la escuela taller" width="612" height="408" loading="lazy" fetchpriority="low" class="marquee-img" />
         </SwiperSlide>
         <SwiperSlide class="marquee-slide">
-          <img :src="img3" alt="slide 3" class="marquee-img" />
+          <img :src="img3" alt="Actividad educativa en Semillas Escuela Taller" width="740" height="493" loading="lazy" fetchpriority="low" class="marquee-img" />
         </SwiperSlide>
         <!-- duplicate slides to make the loop smoother -->
         <SwiperSlide class="marquee-slide">
-          <img :src="img1" alt="slide 1" class="marquee-img" />
+          <img :src="img1" alt="Niñas y niños participando en actividades de la escuela" width="740" height="416" loading="lazy" fetchpriority="low" class="marquee-img" />
         </SwiperSlide>
         <SwiperSlide class="marquee-slide">
-          <img :src="img2" alt="slide 2" class="marquee-img" />
+          <img :src="img2" alt="Niñas y niños aprendiendo en la escuela taller" width="612" height="408" loading="lazy" fetchpriority="low" class="marquee-img" />
         </SwiperSlide>
       </Swiper>
     </div>
@@ -138,7 +138,7 @@ const scrollToFarm = async () => {
 
       <div class="mt-10 grid gap-10 md:grid-cols-3">
         <article v-for="(card, index) in welcomeCards" :key="index" class="welcome-card">
-          <img :src="sunIcon" alt="Sol decorativo" class="welcome-sun" />
+          <img :src="sunIcon" alt="" aria-hidden="true" class="welcome-sun" />
           <h3 class="relative z-10 title-sub text-2xl text-center md:text-3xl">
             {{ card.title }}
           </h3>
@@ -209,7 +209,7 @@ const scrollToFarm = async () => {
         </div>
         <div class="mt-10 grid gap-10 md:grid-cols-3">
           <article v-for="card in farmCards" :key="card.title" class="welcome-card farm-card">
-            <img :src="barnIcon" alt="Granja decorativa" class="welcome-sun" />
+            <img :src="barnIcon" alt="" aria-hidden="true" class="welcome-sun" />
             <h3 class="farm-title relative z-10 title-sub text-2xl text-center md:text-3xl">
               {{ card.title }}
             </h3>
@@ -233,5 +233,5 @@ const scrollToFarm = async () => {
         </BaseButton>
       </div>
     </div>
-  </main>
+    </section>
 </template>

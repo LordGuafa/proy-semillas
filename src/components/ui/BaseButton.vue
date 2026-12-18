@@ -48,6 +48,7 @@ const classes = computed(() => [
     :type="type"
     :class="classes"
     :aria-label="ariaLabel"
+    :aria-busy="loading || undefined"
     :disabled="loading || props.disabled"
   >
     <span

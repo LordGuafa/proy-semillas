@@ -5,7 +5,7 @@
 				<img :src="logoSemillas" alt="Semillas Escuela Taller" class="h-14 w-auto object-contain sm:h-16 md:h-24" />
 			</router-link>
 
-			<nav class="hidden md:flex items-center gap-8 lg:gap-10">
+			<nav class="hidden md:flex items-center gap-8 lg:gap-10" aria-label="Navegación principal">
 				<router-link
 					:to="{ name: 'home' }"
 					class="title inline-flex items-center rounded-full px-4 py-2 text-2xl lg:text-3xl header-link transition"
@@ -50,10 +50,12 @@
 			</nav>
 
 			<button
+				ref="menuButton"
 				type="button"
 				class="inline-flex items-center justify-center rounded-xl border border-primary px-3 py-2 text-primary transition hover:bg-primary/10 md:hidden"
 				:aria-expanded="mobileMenuOpen"
-				aria-label="Abrir menú de navegación"
+				aria-controls="mobile-navigation"
+				:aria-label="mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
 				@click="mobileMenuOpen = !mobileMenuOpen"
 			>
 				<span class="sr-only">Abrir menú</span>
@@ -65,8 +67,8 @@
 			</button>
 		</div>
 
-			<div v-show="mobileMenuOpen" class="relative z-30 md:hidden border-t border-gray-100 bg-white px-4 pb-4 pt-3 shadow-sm">
-			<nav class="flex flex-col gap-3">
+			<div id="mobile-navigation" v-show="mobileMenuOpen" class="relative z-30 md:hidden border-t border-gray-100 bg-white px-4 pb-4 pt-3 shadow-sm" @keydown.escape="closeMobileMenu">
+			<nav class="flex flex-col gap-3" aria-label="Navegación móvil">
 					<router-link
 						:to="{ name: 'home' }"
 						class="title inline-flex items-center rounded-full px-4 py-2 text-2xl header-link transition"
@@ -74,7 +76,25 @@
 						exact-active-class="header-active"
 						@click="mobileMenuOpen = false"
 					>
-						Home
+						Inicio
+					</router-link>
+					<router-link
+						:to="{ name: 'the-farm' }"
+						class="title inline-flex items-center rounded-full px-4 py-2 text-2xl header-link transition"
+						active-class="header-active"
+						exact-active-class="header-active"
+						@click="closeMobileMenu"
+					>
+						La granja
+					</router-link>
+					<router-link
+						:to="{ name: 'about-us' }"
+						class="title inline-flex items-center rounded-full px-4 py-2 text-2xl header-link transition"
+						active-class="header-active"
+						exact-active-class="header-active"
+						@click="closeMobileMenu"
+					>
+						Sobre nosotros
 					</router-link>
 					<router-link
 						:to="{ name: 'admissions' }"
@@ -106,9 +126,14 @@ import { ref } from 'vue'
 import logoSemillas from '@/assets/logo_semillas.svg'
 
 const mobileMenuOpen = ref(false)
+const menuButton = ref<HTMLButtonElement | null>(null)
+
+function closeMobileMenu() {
+	mobileMenuOpen.value = false
+	menuButton.value?.focus()
+}
 </script>
 
 <style scoped>
 /* minimal style - tailwind classes used in template */
 </style>
-

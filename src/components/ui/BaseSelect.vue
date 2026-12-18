@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+let nextSelectId = 0
+
 type Option = string | { label: string; value: string | number };
 
 const props = withDefaults(
@@ -15,6 +17,9 @@ const props = withDefaults(
     readonly?: boolean;
     variant?: "default" | "chip";
     labelPosition?: "inside" | "above";
+    id?: string;
+    name?: string;
+    autocomplete?: string;
   }>(),
   {
     placeholder: "Selecciona una opción",
@@ -37,7 +42,9 @@ const selectValue = computed({
     emit("update:modelValue", String(value ?? "")),
 });
 
-const selectId = computed(() => props.label.toLowerCase().replace(/\s+/g, "-"));
+const generatedSelectId = `base-select-${++nextSelectId}`
+const selectId = computed(() => props.id || generatedSelectId);
+const errorId = computed(() => `${selectId.value}-error`)
 
 const optionEntries = computed(() =>
   props.options.map((option) =>
@@ -55,8 +62,11 @@ const optionEntries = computed(() =>
       <div class="relative">
         <select
           :id="selectId"
+          :name="name"
           v-model="selectValue"
-          :aria-label="label"
+          :aria-describedby="error ? errorId : undefined"
+          :aria-invalid="error ? 'true' : undefined"
+          :autocomplete="autocomplete"
           :required="required"
           :disabled="disabled"
           :readonly="readonly"
@@ -80,10 +90,13 @@ const optionEntries = computed(() =>
       </div>
     </div>
     <div v-else class="relative">
-      <select
-        :id="selectId"
+        <select
+          :id="selectId"
+          :name="name"
         v-model="selectValue"
-        :aria-label="label"
+          :aria-describedby="error ? errorId : undefined"
+          :aria-invalid="error ? 'true' : undefined"
+          :autocomplete="autocomplete"
         :required="required"
         :disabled="disabled"
         :readonly="readonly"
@@ -117,6 +130,6 @@ const optionEntries = computed(() =>
         ▾
       </span>
     </div>
-    <p v-if="error" class="text-xs text-red-500">{{ error }}</p>
+    <p v-if="error" :id="errorId" class="text-xs text-red-500" role="alert">{{ error }}</p>
   </div>
 </template>

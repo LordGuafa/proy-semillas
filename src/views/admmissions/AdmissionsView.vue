@@ -23,24 +23,24 @@
         </section>
 
         <section class="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:p-8">
-            <div v-if="admissionsStore.error" class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div v-if="admissionsStore.error" class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
                 {{ admissionsStore.error }}
             </div>
 
             <form action="" @submit.prevent="onSubmit" class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <BaseInput v-model="motherName" label="Nombre de la madre" required labelPosition="above" />
+                <BaseInput v-model="motherName" label="Nombre de la madre" name="mother_name" autocomplete="name" required labelPosition="above" />
 
-                <BaseInput v-model="fatherName" label="Nombre del padre" required labelPosition="above" />
+                <BaseInput v-model="fatherName" label="Nombre del padre" name="father_name" autocomplete="name" required labelPosition="above" />
 
-                <BaseInput v-model="email" label="Correo electrónico" type="email" required labelPosition="above" />
+                <BaseInput v-model="email" label="Correo electrónico" type="email" name="email" autocomplete="email" required labelPosition="above" />
 
-                <BaseInput v-model="phoneNumber" label="Número de celular" type="tel" required labelPosition="above" />
+                <BaseInput v-model="phoneNumber" label="Número de celular" type="tel" name="phone" autocomplete="tel" required labelPosition="above" />
 
-                <BaseInput v-model="childName" label="Nombre del niño o la niña" required labelPosition="above" />
+                <BaseInput v-model="childName" label="Nombre del niño o la niña" name="child_name" autocomplete="name" required labelPosition="above" />
 
-                <BaseInput v-model="childAge" label="Edad" type="number" required labelPosition="above" />
+                <BaseInput v-model="childAge" label="Edad" type="number" name="child_age" required labelPosition="above" />
 
-                <BaseInput v-model="heardAboutUs" label="¿Cómo te enteraste de nosotros?" required labelPosition="above" />
+                <BaseInput v-model="heardAboutUs" label="¿Cómo te enteraste de nosotros?" name="heard_about_us" required labelPosition="above" />
 
                 <section v-if="dynamicFields.length" class="md:col-span-2 space-y-4 rounded-2xl border border-gray-100 p-4">
                     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -130,10 +130,10 @@
                     </BaseButton>
                 </div>
 
-                <p v-if="successMessage" class="md:col-span-2 text-sm font-comfortaa text-green-700">
+                <p v-if="successMessage" class="md:col-span-2 text-sm font-comfortaa text-green-700" role="status">
                     {{ successMessage }}
                 </p>
-                <p v-if="errorMessage" class="md:col-span-2 text-sm font-comfortaa text-red-700">
+                <p v-if="errorMessage" class="md:col-span-2 text-sm font-comfortaa text-red-700" role="alert">
                     {{ errorMessage }}
                 </p>
             </form>
@@ -173,8 +173,8 @@ const slotFormatter = new Intl.DateTimeFormat('es-CO', {
 
 const dynamicFields = computed(() =>
     (admissionsStore.schema?.campos ?? [])
-    .filter((campo) => campo.visible !== false && !hiddenFieldIds.has(campo.id))
-        .sort((left, right) => left.order - right.order),
+        .filter((campo) => campo.visible !== false && !hiddenFieldIds.has(campo.id))
+        .toSorted((left, right) => left.order - right.order),
 )
 
 const availableTimeSlotOptions = computed(() =>

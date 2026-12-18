@@ -18,7 +18,7 @@ const navigation = [
     { name: 'Crear cuenta', to: '/admin/crear-cuenta', icon: UserPlusIcon },
 ]
 
-const sectionTitle = computed(() => [...route.matched].reverse().find((entry) => entry.meta?.title)?.meta?.title as string | undefined || 'Panel administrativo')
+const sectionTitle = computed(() => route.matched.findLast((entry) => entry.meta?.title)?.meta?.title as string | undefined || 'Panel administrativo')
 const currentUser = computed(() => authStore.user)
 const currentUserInitial = computed(() => {
     const user = authStore.user
@@ -41,7 +41,7 @@ function logout() { authStore.logout(); router.push('/login') }
                 <p class="text-2xl font-bold text-primary">Semillas</p>
                 <p class="text-sm text-gray-500">Escuela Taller</p>
             </div>
-            <nav class="flex-1 space-y-2 p-4">
+            <nav class="flex-1 space-y-2 p-4" aria-label="Navegación administrativa">
                 <RouterLink v-for="item in navigation" :key="item.to" :to="item.to" class="sidebar-item"
                     active-class="active">
                     <component :is="item.icon" class="h-5 w-5" aria-hidden="true" />

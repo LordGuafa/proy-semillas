@@ -71,7 +71,7 @@ const workshops = [
 </script>
 
 <template>
-  <main class="bg-base">
+  <section class="bg-base">
     <div class="mx-auto w-full max-w-7xl px-4 py-6 space-y-8 md:px-8 lg:px-12 md:py-8 lg:py-10">
       <section class="relative mb-20 overflow-hidden rounded-[2rem] border border-white/80 bg-white p-6 text-center shadow-[0_18px_40px_rgba(120,89,24,0.10)] md:mb-24 md:p-10 lg:mb-28">
         <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-emerald-200 via-amber-200 to-rose-200"></div>
@@ -110,5 +110,5 @@ const workshops = [
         />
       </div>
     </div>
-  </main>
+  </section>
 </template>

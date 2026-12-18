@@ -27,7 +27,7 @@ const aboutCards = [
 </script>
 
 <template>
-    <main class="bg-base py-6 md:py-8 text-slate-900">
+    <section class="bg-base py-6 md:py-8 text-slate-900">
         <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 md:px-8 lg:px-12">
             <section class="rounded-3xl border border-gray-100 bg-white p-6 text-center shadow-sm md:p-8 lg:p-10">
                 <div class="flex flex-col items-center gap-3">
@@ -56,7 +56,7 @@ const aboutCards = [
                 </article>
             </section>
         </div>
-    </main>
+    </section>
 </template>
 
 <style scoped>

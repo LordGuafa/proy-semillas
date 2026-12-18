@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+let nextInputId = 0
+
 const props = withDefaults(
   defineProps<{
     modelValue: string | number | null;
@@ -10,6 +12,9 @@ const props = withDefaults(
     required?: boolean;
     placeholder?: string;
     ariaLabel?: string;
+    id?: string;
+    name?: string;
+    autocomplete?: string;
     readonly?: boolean;
     disabled?: boolean;
     labelPosition?: 'inside' | 'above';
@@ -35,7 +40,9 @@ const inputValue = computed({
     emit('update:modelValue', String(value ?? '')),
 })
 
-const inputId = computed(() => props.label.toLowerCase().replace(/\s+/g, '-'))
+const generatedInputId = `base-input-${++nextInputId}`
+const inputId = computed(() => props.id || generatedInputId)
+const errorId = computed(() => `${inputId.value}-error`)
 </script>
 
 <template>
@@ -44,12 +51,16 @@ const inputId = computed(() => props.label.toLowerCase().replace(/\s+/g, '-'))
       <label :for="inputId" class="block text-sm font-medium text-gray-700 mb-1 font-comfortaa">
         {{ label }}<span v-if="required" class="text-red-500">*</span>
       </label>
-      <input
-        :id="inputId"
+        <input
+         :id="inputId"
+         :name="name"
         v-model="inputValue"
         :type="type"
         :placeholder="placeholder"
-        :aria-label="ariaLabel || label"
+         :aria-label="ariaLabel"
+         :aria-describedby="error ? errorId : undefined"
+         :aria-invalid="error ? 'true' : undefined"
+         :autocomplete="autocomplete"
         :required="required"
         :readonly="readonly"
         :disabled="disabled"
@@ -61,10 +72,14 @@ const inputId = computed(() => props.label.toLowerCase().replace(/\s+/g, '-'))
     <div v-else class="relative">
       <input
         :id="inputId"
+        :name="name"
         v-model="inputValue"
         :type="type"
         :placeholder="placeholder"
-        :aria-label="ariaLabel || label"
+        :aria-label="ariaLabel"
+        :aria-describedby="error ? errorId : undefined"
+        :aria-invalid="error ? 'true' : undefined"
+        :autocomplete="autocomplete"
         :required="required"
         :readonly="readonly"
         :disabled="disabled"
@@ -79,6 +94,6 @@ const inputId = computed(() => props.label.toLowerCase().replace(/\s+/g, '-'))
       </label>
     </div>
 
-    <p v-if="error" class="text-xs text-red-500">{{ error }}</p>
+    <p v-if="error" :id="errorId" class="text-xs text-red-500" role="alert">{{ error }}</p>
   </div>
 </template>

@@ -4,6 +4,8 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 const props = withDefaults(defineProps<{ open: boolean; title?: string; size?: 'sm' | 'md' | 'lg'; zIndexClass?: string }>(), { title: '', size: 'md', zIndexClass: 'z-50' })
 const emit = defineEmits<{ (event: 'close'): void }>()
 const modalRef = ref<HTMLElement | null>(null)
+let nextModalId = 0
+const titleId = `modal-title-${++nextModalId}`
 let previousActiveElement: HTMLElement | null = null
 const sizeClasses = { sm: 'max-w-md', md: 'max-w-2xl', lg: 'max-w-5xl' }
 
@@ -25,12 +27,20 @@ function handleKeydown(event: KeyboardEvent) {
     else if (!event.shiftKey && document.activeElement === lastElement) { event.preventDefault(); firstElement.focus() }
 }
 
+function setBackgroundInert(isInert: boolean) {
+    const appRoot = document.getElementById('app')
+    if (!appRoot) return
+    if (isInert) appRoot.setAttribute('inert', '')
+    else appRoot.removeAttribute('inert')
+}
+
 watch(
     () => props.open,
     (isOpen) => {
         if (isOpen) {
             // save previously focused element to restore focus when modal closes
             previousActiveElement = document.activeElement as HTMLElement | null
+            setBackgroundInert(true)
             focusFirstElement()
         } else {
             // restore focus to previously focused element, if present
@@ -38,6 +48,7 @@ watch(
                 window.requestAnimationFrame(() => previousActiveElement?.focus())
             }
             previousActiveElement = null
+            setBackgroundInert(false)
         }
     },
 )
@@ -46,12 +57,14 @@ onMounted(() => {
     window.addEventListener('keydown', handleKeydown)
     if (props.open) {
         previousActiveElement = document.activeElement as HTMLElement | null
+        setBackgroundInert(true)
         focusFirstElement()
     }
 })
 
 onBeforeUnmount(() => {
     window.removeEventListener('keydown', handleKeydown)
+    setBackgroundInert(false)
 })
 </script>
 
@@ -68,9 +81,10 @@ onBeforeUnmount(() => {
                     leave-active-class="motion-safe:transition motion-safe:duration-150"
                     leave-from-class="scale-100 opacity-100" leave-to-class="scale-95 opacity-0">
                     <div ref="modalRef" class="w-full overflow-hidden rounded-2xl bg-white shadow-xl"
-                        :class="sizeClasses[size]" role="dialog" aria-modal="true" :aria-label="title">
+                        :class="sizeClasses[size]" role="dialog" aria-modal="true"
+                        :aria-labelledby="title ? titleId : undefined">
                         <header class="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-                            <h2 class="text-lg text-primary">{{ title }}</h2>
+                            <h2 v-if="title" :id="titleId" class="text-lg text-primary">{{ title }}</h2>
                             <button type="button"
                                 class="rounded-full p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-700"
                                 aria-label="Cerrar modal" @click="emit('close')">X</button>

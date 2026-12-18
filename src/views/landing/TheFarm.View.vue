@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <main class="bg-base py-6 md:py-8">
+    <section class="bg-base py-6 md:py-8">
         <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 md:px-8 lg:px-12">
             <section
                 class="farm-hero rounded-3xl border border-gray-100 bg-white p-6 text-center shadow-sm md:p-8 lg:p-10">
@@ -97,7 +97,8 @@ onBeforeUnmount(() => {
                             <div class="farm-slide">
                                 <transition name="farm-fade" mode="out-in">
                                     <img :key="activeFarmPhoto" :src="activeFarmPhoto"
-                                        :alt="`Foto de la granja ${activePhotoIndex + 1}`" class="farm-photo" />
+                                        :alt="`Foto de la granja ${activePhotoIndex + 1}`" width="1200" height="800"
+                                        loading="lazy" class="farm-photo" />
                                 </transition>
                             </div>
                         </div>
@@ -116,7 +117,7 @@ onBeforeUnmount(() => {
                 <aside class="farm-panel rounded-3xl border border-gray-100 bg-white p-5 shadow-sm md:p-6 lg:p-8">
                     <div class="mb-5 flex items-center gap-3">
                         <div class="farm-icon-badge farm-icon-badge--soft">
-                            <img :src="barnIcon" alt="Ícono de granja" class="farm-icon" />
+                            <img :src="barnIcon" alt="" aria-hidden="true" class="farm-icon" />
                         </div>
                         <h2 class="title-sub text-2xl md:text-3xl">¿Qué hacemos en nuestras visitas?</h2>
                     </div>
@@ -140,7 +141,7 @@ onBeforeUnmount(() => {
             </section>
 
         </div>
-    </main>
+    </section>
 </template>
 
 <style scoped>
